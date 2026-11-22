@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add Application</title>
+    </head>
+    <body>
+        <h1>Add a new Internship</h1>
+        <form method="POST" action="/add">
+            <label>Company Name: </label>
+            <input type="text" name="company" required>
+            <br><br>
+
+            <label>Role: </label>
+            <input type="text" name="role" required>
+            <br><br>
+
+            <label>Location: </label>
+            <input type="text" name="location">
+            <br><br>
+
+            <label>Status: </label>
+            <select name="status">
+                <option value="Applied">Applied</option>
+                <option value="Assesment">Assesment</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Waitlisted">Waitlisted</option>
+            </select>
+            <br><br>
+
+            <label>Applied Date: </label>
+            <input type="date" name="applied_date">
+            <br><br>
+
+            <label>Deadline: </label>
+            <input type="date" name="deadline">
+            <br><br>
+
+            <label>Notes: </label>
+            <textarea name="notes"></textarea>
+            <br><br>
+
+            <label>Reminder Date: </label>
+            <input type="date" name="reminder_date">
+            <br><br>
+
+            <button type="submit">Save</button>
+        </form>
+
+        {% with messages= get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+    </body>
+</html>
