@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS applications (
     role TEXT NOT NULL,
     location TEXT,
     status TEXT DEFAULT 'Applied',
-    applied_date TEXT,
+    date_applied TEXT,
     deadline TEXT,
     notes TEXT
 )

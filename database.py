@@ -13,7 +13,7 @@ company TEXT,
 role TEXT,
 location TEXT, 
 status TEXT, 
-applied_date TEXT, 
+date_applied TEXT, 
 deadline TEXT, 
 notes TEXT,
 reminder_date TEXT

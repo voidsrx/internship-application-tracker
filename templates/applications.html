@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My applications</title>
+    </head>
+
+    <body>
+        <h1>My Internship Applications</h1>
+        <a href="/add">Add new applications</a>
+        <hr>
+        <form method="GET" action="/applications">
+            <label>search</label>
+            <input type="text" name="search">
+
+        </form>
+
+        <form method="GET" action="/applications">
+            <label>filter</label>
+            <select name="status">
+                <option value="">All Statuses</option>
+                <option value="Applied">Applied</option>
+                <option value="Assesment">Assesment</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Withdrawn">Withdrawn</option>
+            </select>
+
+
+            <label>Sort by</label>
+            <select name="sort">
+                <option value="">choose sorting:</option>
+                <option value="newest">newest</option>
+                <option value="oldest">oldest</option>
+                <option value="company_asc">A-Z</option>
+                <option value="company_desc">Z-A</option>
+
+            </select>
+
+            <button type="submit">Search</button>
+        </form>
+
+        {% if applications %}
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Date Applied</th>
+                    <th>Deadline</th>
+                    <th>Notes</th>
+                    <th>Reminder Date</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for application in applications %}
+                    <tr>
+                        <td>{{ application.id }}</td>
+                        <td>{{ application.company }}</td>
+                        <td>{{ application.role }}</td>
+                        <td>{{ application.location }}</td>
+                        <td>{{ application.status }}</td>
+                        <td>{{ application.date_applied }}</td>
+                        <td>{{ application.deadline }}</td>
+                        <td>{{ application.notes }}</td>
+                        <td>{{ application.reminder_date }}</td>
+                        <td><a href="/edit/{{ application.id }}">Edit</a>
+                            <form action="/delete/{{ application.id}}" method="POST">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        
+        {% else %}
+            <p>No application found. Add your first application.</p>
+        {% endif %}
+    </body>
+
+</html>
