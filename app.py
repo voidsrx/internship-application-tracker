@@ -2,6 +2,7 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 import os
+from datetime import datetime
 
 app = Flask(__name__)
 app.secret_key="srushtis-secret-key"
@@ -25,6 +26,26 @@ def add_application():
         deadline=request.form["deadline"]
         notes=request.form["notes"]
         reminder_date=request.form["reminder_date"]
+
+
+
+        if not company.strip() or not role.strip():
+            flash("Company and Role are required!")
+            return redirect(url_for("add_application"))
+
+        try:
+            if date_applied:
+                datetime.strptime(date_applied, "%Y-%m-%d")
+
+            if deadline:
+                datetime.strptime(deadline, "%Y-%m-%d")
+
+            if reminder_date:
+                datetime.strptime(reminder_date, "%Y-%m-%d")
+
+        except ValueError:
+            flash("Please enter valid dates!")
+            return redirect(url_for("add_application"))
 
         conn= get_db_connection()
         conn.execute(
@@ -68,7 +89,7 @@ def view_applications():
     }
 
     order_by= sort_options.get(sort, "date_applied DESC")
-    query += f"ORDER BY {order_by}"
+    query += f" ORDER BY {order_by}"
 
 
 
@@ -87,6 +108,13 @@ def edit_application(id):
     conn= get_db_connection()
     application= conn.execute(
         "SELECT * FROM applications WHERE id=?",(id,)).fetchone()
+
+    if application is None:
+        conn.close()
+        flash("Application not found!")
+        return redirect(url_for("view_applications"))
+
+    
     if request.method=="POST":
         company= request.form['company']
         role= request.form['role']
@@ -96,6 +124,23 @@ def edit_application(id):
         deadline=request.form['deadline']
         notes=request.form['notes']
         reminder_date=request.form['reminder_date']
+
+        if not company.strip() or not role.strip():
+            flash({"Company and role are required!"})
+            conn.close()
+            return redirect(url_for("edit_application",id=id))
+
+        try:
+            if date_applied:
+                datetime.strptime(date_applied, "%Y-%m-%d")
+            if deadline:
+                datetime.strptime(deadline, "%Y-%m-%d")
+            if reminder_date:
+                datetime.strptime(reminder_date, "%Y-%m-%d")
+        except ValueError:
+            flash("Please enter valid dates!")
+            conn.close()
+            return redirect(url_for("edit_application",id=id))
 
         conn.execute("""
             UPDATE applications
