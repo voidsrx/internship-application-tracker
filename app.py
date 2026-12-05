@@ -173,14 +173,43 @@ def delete_application(id):
 def home():
     conn = get_db_connection()
 
+    total= conn.execute(
+        "SELECT COUNT(*) FROM applications").fetchone()[0]
 
-    applications = conn.execute(
-        "SELECT * FROM applications"
-    ).fetchall()
+    applied= conn.execute(
+        "SELECT COUNT(*) FROM applications WHERE status='Applied'"
+    ).fetchone()[0]
 
+
+    assessment= conn.execute(
+        "SELECT COUNT(*) FROM applications WHERE status='Assessment'"
+    ).fetchone()[0]
+
+    interviews= conn.execute(
+        "SELECT COUNT(*) FROM applications WHERE status='Interview'"
+    ).fetchone()[0]
+
+    selected=conn.execute(
+        "SELECT COUNT(*) FROM applications WHERE status='Selected'"
+    ).fetchone()[0]
+
+    
+    rejected= conn.execute(
+        "SELECT COUNT(*) FROM applications WHERE status='Rejected'"
+    ).fetchone()[0]
+
+    withdrawn= conn.execute(
+        "SELECT COUNT(*) FROM applications WHERE status='Withdrawn'"
+    ).fetchone()[0]
     conn.close()
 
-    return str([dict(row) for row in applications])
+    selection_rate= round((selected/total)*100,1) if total>0 else 0
+    return render_template(
+        'dashboard.html',total=total, applied=applied, assessment=assessment, interviews=interviews, selected=selected, rejected=rejected, withdrawn=withdrawn, selection_rate=selection_rate
+    )
+
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)

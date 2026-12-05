@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Application Tracker | Dashboard</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}"
+
+    </head>
+    <body>
+        <nav class="navbar">
+            <h2>Application Tracker</h2>
+            <div>
+                <a href="/">Dashboard</a>
+                <a href="/applications">Applications</a>
+                <a href="/add">Add Application</a>
+            </div>
+        </nav>
+
+        
+<main class="container">
+
+    <h1>Dashboard</h1>
+    <p class="subtitle">Track your internship journey and application progress.</p>
+
+    <section class="stats">
+
+        <div class="card">
+            <h3>Total Applications</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Applied</h3>
+            <p>{{ applied }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Interviews</h3>
+            <p>{{ interviews }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Selected</h3>
+            <p>{{ selected }}</p>
+        </div>
+
+    </section>
+
+    <section class="analytics-grid">
+
+        <div class="analytics-card">
+            <h2>Application Status</h2>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <div class="analytics-card">
+            <h2>Selection Overview</h2>
+            <div class="selection-number">{{ selection_rate }}%</div>
+            <p>Selection rate</p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: {{ selection_rate }}%"></div>
+            </div>
+            <p class="analytics-note">{{ selected }} selected out of {{ total }} applications</p>
+        </div>
+
+    </section>
+
+    <section class="quick-actions">
+        <h2>Quick Actions</h2>
+        <a href="/add" class="action-btn">+ Add Application</a>
+        <a href="/applications" class="action-btn">View Applications</a>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('statusChart');
+
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Applied', 'Assessment', 'Interview', 'Selected', 'Rejected', 'Withdrawn'],
+        datasets: [{
+            data: [
+                {{ applied }},
+                {{ assessment }},
+                {{ interviews }},
+                {{ selected }},
+                {{ rejected }},
+                {{ withdrawn }}
+            ],
+            backgroundColor: [
+                '#6366f1',
+                '#f59e0b',
+                '#0ea5e9',
+                '#22c55e',
+                '#ef4444',
+                '#94a3b8'
+            ],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+</script>
+
+    </body>
+</html>

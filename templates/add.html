@@ -1,57 +1,100 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Add Application</title>
-    </head>
-    <body>
-        <h1>Add a new Internship</h1>
-        <form method="POST" action="/add">
-            <label>Company Name: </label>
-            <input type="text" name="company" required>
-            <br><br>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Application | Internship Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
 
-            <label>Role: </label>
-            <input type="text" name="role" required>
-            <br><br>
+<body>
 
-            <label>Location: </label>
-            <input type="text" name="location">
-            <br><br>
+    <nav class="navbar">
+        <h2>Internship Tracker</h2>
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/applications">Applications</a>
+            <a href="/add">Add Application</a>
+        </div>
+    </nav>
 
-            <label>Status: </label>
-            <select name="status">
-                <option value="Applied">Applied</option>
-                <option value="Assesment">Assesment</option>
-                <option value="Interview">Interview</option>
-                <option value="Selected">Selected</option>
-                <option value="Rejected">Rejected</option>
-                <option value="Waitlisted">Waitlisted</option>
-            </select>
-            <br><br>
+    <main class="container">
 
-            <label>Applied Date: </label>
-            <input type="date" name="date_applied">
-            <br><br>
+        <h1>Add New Application</h1>
+        <p class="subtitle">Keep track of a new internship opportunity.</p>
 
-            <label>Deadline: </label>
-            <input type="date" name="deadline">
-            <br><br>
+        <section class="form-card">
 
-            <label>Notes: </label>
-            <textarea name="notes"></textarea>
-            <br><br>
+            <form method="POST" action="/add">
 
-            <label>Reminder Date: </label>
-            <input type="date" name="reminder_date">
-            <br><br>
+                <div class="form-grid">
 
-            <button type="submit">Save</button>
-        </form>
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <input type="text" name="company" placeholder="e.g. Google" required>
+                    </div>
 
-        {% with messages= get_flashed_messages() %}
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        {% endwith %}
-    </body>
+                    <div class="form-group">
+                        <label>Role *</label>
+                        <input type="text" name="role" placeholder="e.g. Software Engineering Intern" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" name="location" placeholder="e.g. Bangalore / Remote">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Application Status</label>
+                        <select name="status">
+                            <option value="Applied">Applied</option>
+                            <option value="Assessment">Assessment</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Selected">Selected</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Withdrawn">Withdrawn</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date Applied</label>
+                        <input type="date" name="date_applied">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Application Deadline</label>
+                        <input type="date" name="deadline">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reminder Date</label>
+                        <input type="date" name="reminder_date">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Notes</label>
+                        <textarea name="notes" rows="4" placeholder="Add interview details, links, or other notes..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="action-btn">Save Application</button>
+                    <a href="/applications" class="cancel-btn">Cancel</a>
+                </div>
+
+            </form>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="success-message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+        </section>
+
+    </main>
+
+</body>
 </html>
